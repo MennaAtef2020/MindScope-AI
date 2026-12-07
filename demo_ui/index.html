@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindScope AI — المنصة السريرية المرجعية للصحة النفسية (ICD-11)</title>
+  <script>
+    (function () {
+      try {
+        var savedLang = localStorage.getItem("mindscope_lang");
+        var lang = savedLang === "en" ? "en" : "ar";
+        var savedTheme = localStorage.getItem("mindscope_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : (prefersDark ? "dark" : "light");
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" data-i18n="skipToContent">تخطي إلى المحتوى الرئيسي</a>
+
+  <!-- Top Educational Notice Bar -->
+  <div class="notice-bar" role="region" aria-label="Clinical Notice">
+    <div class="notice-inner">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <span data-i18n="subtitle">منصة ذكاء اصطناعي مرجعية لتحليل الأعراض والاضطرابات النفسية</span>
+      <span class="notice-badge" data-i18n="noticePill">مرجع تعليمي — لا يُغني عن التقييم الطبي</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#catalog" class="brand" data-route="catalog">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.2 4.1 3 5.2V17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.8c1.8-1.1 3-3 3-5.2a6 6 0 0 0-6-6Z"/>
+            <path d="M9.5 10.5h5"/>
+            <path d="M12 8v5"/>
+            <path d="M10 21h4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">
+            <span data-i18n="brandName">MindScope AI</span>
+            <span class="brand-pill" data-i18n="brandTag">ICD-11</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي" data-i18n-aria="navAriaLabel">
+        <a href="#catalog" class="nav-link active" data-route="catalog" data-i18n="navCatalog">دليل A–Z</a>
+        <a href="#analyzer" class="nav-link" data-route="analyzer" data-i18n="navAnalyzer">تحليل الأعراض</a>
+        <a href="#rag" class="nav-link" data-route="rag" data-i18n="navRag">الاستعلام المرجعي</a>
+        <a href="#screening" class="nav-link" data-route="screening" data-i18n="navScreening">مقاييس الفحص</a>
+        <a href="#system" class="nav-link" data-route="system" data-i18n="navSystem">النظام والنماذج</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Bilingual Segmented Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-option active" data-lang-btn="ar" aria-pressed="true">العربية</button>
+          <button type="button" class="lang-option" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <!-- Theme Toggle Button (Sun & Moon Icons) -->
+        <button id="themeToggleBtn" type="button" class="icon-btn theme-btn" aria-label="تفعيل الوضع الداكن" title="تفعيل الوضع الداكن">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="فتح قائمة التنقل">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="التنقل على الجوال">
+        <a href="#catalog" class="nav-link active" data-route="catalog" data-i18n="navCatalog">دليل A–Z</a>
+        <a href="#analyzer" class="nav-link" data-route="analyzer" data-i18n="navAnalyzer">تحليل الأعراض</a>
+        <a href="#rag" class="nav-link" data-route="rag" data-i18n="navRag">الاستعلام المرجعي</a>
+        <a href="#screening" class="nav-link" data-route="screening" data-i18n="navScreening">مقاييس الفحص</a>
+        <a href="#system" class="nav-link" data-route="system" data-i18n="navSystem">النظام والنماذج</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-container">
+    <!-- Page 1: Catalog A-Z -->
+    <section id="page-catalog" class="page-section active" data-page="catalog">
+      <div class="page-hero">
+        <span class="eyebrow" data-i18n="catalogEyebrow">تصنيف منظمة الصحة العالمية ICD-11</span>
+        <h1 data-i18n="catalogTitle">دليل الاضطرابات النفسية A–Z</h1>
+        <p data-i18n="catalogDesc">تصفح 94 اضطراباً وحالة نفسية مصنفة وفق معايير ICD-11 مع التعريفات، الأعراض الأساسية، والتشخيص التفريقي.</p>
+      </div>
+
+      <div class="card toolbar-card">
+        <div class="toolbar-grid">
+          <div class="field-group">
+            <label for="searchInput" data-i18n="searchLabel">البحث في الدليل</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input id="searchInput" type="search" placeholder="ابحث بالاسم بالعربية أو الإنجليزية أو كود ICD-11..." />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="categoryFilter" data-i18n="categoryFilterLabel">تصفية حسب التصنيف</label>
+            <select id="categoryFilter">
+              <option value="" data-i18n="allCategories">جميع التصنيفات</option>
+            </select>
+          </div>
+
+          <div class="toolbar-actions">
+            <button id="clearFiltersBtn" type="button" class="btn btn-secondary" data-i18n="clearFilters">إعادة ضبط الفلاتر</button>
+          </div>
+        </div>
+
+        <div id="letterBar" class="letter-bar" role="group" aria-label="Alphabetical filter"></div>
+        <div id="catalogMeta" class="catalog-meta muted"></div>
+      </div>
+
+      <article id="disorderDetail" class="card detail-panel hidden" aria-live="polite"></article>
+      <div id="disordersList" class="cards-grid"></div>
+    </section>
+
+    <!-- Page 2: Symptom Analyzer -->
+    <section id="page-analyzer" class="page-section" data-page="analyzer" hidden>
+      <div class="page-hero">
+        <span class="eyebrow" data-i18n="analyzerEyebrow">المعالجة اللغوية والنماذج الهجينة</span>
+        <h1 data-i18n="analyzerTitle">تحليل الأعراض وترتيب الاحتمالات</h1>
+        <p data-i18n="analyzerDesc">أدخل وصف الأعراض بالعربية أو الإنجليزية لاستخراج السمات السريرية وترتيب التصنيفات المرجعية المحتملة.</p>
+      </div>
+
+      <form id="analyzerForm" class="card form-card" novalidate>
+        <div class="field-group">
+          <label for="symptomText" data-i18n="symptomLabel">وصف الأعراض</label>
+          <textarea id="symptomText" rows="4" placeholder="اكتب الأعراض هنا بالعربية أو الإنجليزية... مثال: قلق مستمر وأرق وتعب وصعوبة في التركيز"></textarea>
+        </div>
+
+        <div class="chips-row">
+          <span class="chips-label" data-i18n="quickExamplesLabel">أمثلة سريعة:</span>
+          <button type="button" class="chip-btn" data-symptom-example="1" data-i18n="example1Label">قلق وأرق وتعب</button>
+          <button type="button" class="chip-btn" data-symptom-example="2" data-i18n="example2Label">حزن وفقدان الشغف</button>
+          <button type="button" class="chip-btn" data-symptom-example="3" data-i18n="example3Label">نوبات هلع وخفقان</button>
+        </div>
+
+        <div class="form-row-3">
+          <div class="field-group">
+            <label for="durationInput" data-i18n="durationLabel">المدة</label>
+            <input id="durationInput" type="text" placeholder="مثال: أسبوعين / 3 أشهر" />
+          </div>
+          <div class="field-group">
+            <label for="severityInput" data-i18n="severityLabel">الشدة</label>
+            <select id="severityInput">
+              <option value="" data-i18n="severitySelectDefault">اختر الشدة (اختياري)</option>
+              <option value="mild" data-i18n="severityMild">بسيطة / خفيفة</option>
+              <option value="moderate" data-i18n="severityModerate">متوسطة</option>
+              <option value="severe" data-i18n="severitySevere">شديدة</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="modelChoiceSelect" data-i18n="modelLabel">نموذج التحليل</label>
+            <select id="modelChoiceSelect">
+              <option value="hybrid" data-i18n="modelHybrid">النموذج الهجين (Ensemble)</option>
+              <option value="transformer" data-i18n="modelTransformer">المحولات الدلالية (BioBERT / Semantic)</option>
+              <option value="lstm" data-i18n="modelLstm">الشبكات العميقة (BiLSTM)</option>
+              <option value="ml" data-i18n="modelMl">التعلم الآلي الأساسي (TF-IDF + LogReg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="analyzeBtn" type="submit" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            <span data-i18n="analyzeBtn">تحليل الأعراض</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="safetyBanner" class="card safety-banner hidden" aria-live="polite"></div>
+      <div id="analysisOutput" class="cards-grid"></div>
+    </section>
+
+    <!-- Page 3: Reference Q&A (RAG) -->
+    <section id="page-rag" class="page-section" data-page="rag" hidden>
+      <div class="page-hero">
+        <span class="eyebrow" data-i18n="ragEyebrow">الاسترجاع المعزز بالمعرفة (RAG)</span>
+        <h1 data-i18n="ragTitle">اسأل قاعدة المعرفة السريرية</h1>
+        <p data-i18n="ragDesc">اطرح سؤالاً بالعربية أو الإنجليزية للحصول على ملخص موثق من قاعدة بيانات ICD-11 مع الاستشهاد بالمراجع.</p>
+      </div>
+
+      <form id="ragForm" class="card form-card" novalidate>
+        <div class="field-group">
+          <label for="ragQuestion" data-i18n="ragQuestionLabel">سؤالك المرجعي</label>
+          <textarea id="ragQuestion" rows="3" placeholder="مثال: ما هي أعراض اضطراب القلق المعمم وطرق التعامل معه؟"></textarea>
+        </div>
+
+        <div class="chips-row">
+          <span class="chips-label" data-i18n="ragExamplesLabel">أسئلة مقترحة:</span>
+          <button type="button" class="chip-btn" data-rag-example="1" data-i18n="ragEx1Label">اضطراب القلق المعمم</button>
+          <button type="button" class="chip-btn" data-rag-example="2" data-i18n="ragEx2Label">نوبة الاكتئاب</button>
+          <button type="button" class="chip-btn" data-rag-example="3" data-i18n="ragEx3Label">اضطراب ما بعد الصدمة</button>
+        </div>
+
+        <div class="form-actions">
+          <button id="ragAskBtn" type="submit" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span data-i18n="ragAskBtn">بحث وتوليد الإجابة</span>
+          </button>
+        </div>
+      </form>
+
+      <article id="ragAnswer" class="card rag-answer-card hidden" aria-live="polite"></article>
+    </section>
+
+    <!-- Page 4: Screening Scales -->
+    <section id="page-screening" class="page-section" data-page="screening" hidden>
+      <div class="page-hero">
+        <span class="eyebrow" data-i18n="screeningEyebrow">أدوات التقييم القياسية</span>
+        <h1 data-i18n="screeningTitle">مقاييس الفحص الأولية</h1>
+        <p data-i18n="screeningDesc">اختر مقياس PHQ-9 (الاكتئاب) أو GAD-7 (القلق) وأجب عن جميع الأسئلة لحساب الدرجة الأولية.</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="screening-toolbar">
+          <div class="field-group">
+            <label for="toolSelect" data-i18n="toolSelectLabel">اختر المقياس</label>
+            <select id="toolSelect">
+              <option value="PHQ-9" data-i18n="optPhq">PHQ-9 — مقياس الاكتئاب (9 أسئلة)</option>
+              <option value="GAD-7" data-i18n="optGad">GAD-7 — مقياس القلق العام (7 أسئلة)</option>
+            </select>
+          </div>
+          <div class="screening-toolbar-btns">
+            <button id="loadToolBtn" type="button" class="btn btn-secondary" data-i18n="loadToolBtn">تحميل المقياس</button>
+          </div>
+        </div>
+
+        <div id="screeningProgressWrap" class="progress-wrap hidden">
+          <div class="progress-header">
+            <span id="screeningProgressText" class="muted"></span>
+          </div>
+          <div class="progress-track">
+            <div id="screeningProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="screeningQuestions" class="screening-questions"></div>
+
+        <div id="screeningActions" class="form-actions hidden">
+          <button id="submitScreeningBtn" type="button" class="btn btn-primary" data-i18n="submitScreeningBtn">احسب النتيجة</button>
+          <button id="resetScreeningBtn" type="button" class="btn btn-secondary" data-i18n="screeningResetBtn">إعادة الاختبار</button>
+        </div>
+      </div>
+
+      <article id="screeningResult" class="card screening-result hidden" aria-live="polite"></article>
+    </section>
+
+    <!-- Page 5: System & Models Telemetry -->
+    <section id="page-system" class="page-section" data-page="system" hidden>
+      <div class="page-hero page-hero-split">
+        <div>
+          <span class="eyebrow" data-i18n="systemEyebrow">مراقبة البنية التحتية والنماذج</span>
+          <h1 data-i18n="systemTitle">حالة النظام والخدمات والنماذج</h1>
+          <p data-i18n="systemDesc">متابعة حية لبوابة FastAPI وخدمات Flask المصغرة ومؤشرات أداء نماذج الذكاء الاصطناعي.</p>
+        </div>
+        <button id="refreshSystemBtn" type="button" class="btn btn-secondary" data-i18n="refreshSystemBtn">تحديث الحالة</button>
+      </div>
+
+      <div id="systemOverviewGrid" class="stats-grid"></div>
+      <div id="modelsComparisonCard" class="card"></div>
+    </section>
+  </main>
+
+  <!-- Bilingual Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <span class="brand-logo small" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.2 4.1 3 5.2V17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.8c1.8-1.1 3-3 3-5.2a6 6 0 0 0-6-6Z"/>
+                <path d="M9.5 10.5h5"/>
+                <path d="M12 8v5"/>
+              </svg>
+            </span>
+            <strong data-i18n="brandName">MindScope AI</strong>
+          </div>
+          <p class="footer-desc" data-i18n="footerBrandDesc">منصة مرجعية تعليمية ثنائية اللغة لتحليل الأعراض والاضطرابات النفسية استناداً إلى التصنيف الدولي للأمراض ICD-11.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footerQuickLinks">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog" data-route="catalog" data-i18n="navCatalog">دليل A–Z</a></li>
+            <li><a href="#analyzer" data-route="analyzer" data-i18n="navAnalyzer">تحليل الأعراض</a></li>
+            <li><a href="#rag" data-route="rag" data-i18n="navRag">الاستعلام المرجعي</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footerToolsTitle">الأدوات والمقاييس</h3>
+          <ul class="footer-links">
+            <li><a href="#screening" data-route="screening" data-i18n="navScreening">مقاييس الفحص</a></li>
+            <li><a href="#system" data-route="system" data-i18n="navSystem">النظام والنماذج</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-disclaimer-col">
+          <h3 data-i18n="footerDisclaimerTitle">إخلاء المسؤولية الطبية</h3>
+          <p class="footer-disclaimer" data-i18n="footerDisclaimerBody">هذا النظام مخصص للأغراض التعليمية والبحثية والمرجعية فقط، ولا يُعد بديلاً عن الاستشارة الطبية أو التشخيص النفسي المتخصص. في حالات الطوارئ يُرجى التواصل الفوري مع خدمات الطوارئ أو المختصين.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© 2026 MindScope AI — جميع الحقوق محفوظة. مبني على معايير WHO ICD-11.</span>
+        <span class="footer-version" data-i18n="footerVersion">الإصدار 11.4 ثنائي اللغة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Region -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="i18n.js?v=15"></script>
+  <script src="app.js?v=15"></script>
+</body>
+</html>

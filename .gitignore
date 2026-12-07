@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Local model artifacts and datasets (not committed)
+/models/
+/data/
+
+# Secrets
+.env
+
+# Logs
+*.log
