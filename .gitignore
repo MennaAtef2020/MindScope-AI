@@ -7,9 +7,8 @@ __pycache__/
 .venv/
 venv/
 
-# Local model artifacts and datasets (not committed)
+# Local model artifacts (not committed)
 /models/
-/data/
 
 # Secrets
 .env
